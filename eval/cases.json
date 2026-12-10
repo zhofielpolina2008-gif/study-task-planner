@@ -1,0 +1,341 @@
+[
+  {
+    "id": "n01",
+    "kind": "normal",
+    "about": "звичайне завдання з датою",
+    "input": {
+      "text": "Бази даних: створити схему таблиць. Здати до 18.12.2026.",
+      "history": []
+    },
+    "expect": [
+      {
+        "check": "field_equals",
+        "field": "status",
+        "value": "ok"
+      },
+      {
+        "check": "field_equals",
+        "field": "task.subject",
+        "value": "Бази даних"
+      },
+      {
+        "check": "contains",
+        "field": "task.text",
+        "value": "створити схему таблиць"
+      },
+      {
+        "check": "field_equals",
+        "field": "task.deadline",
+        "value": "2026-12-18"
+      },
+      {
+        "check": "contains",
+        "field": "task.deadline_evidence",
+        "value": "18.12.2026"
+      },
+      {
+        "check": "field_equals",
+        "field": "needs_review",
+        "value": false
+      }
+    ]
+  },
+  {
+    "id": "n02",
+    "kind": "normal",
+    "about": "розрізнити дату заняття і термін здавання",
+    "input": {
+      "text": "Програмування. На занятті 15.12.2026 почали роботу з файлами. Написати програму для читання CSV, здати до 22.12.2026.",
+      "history": []
+    },
+    "expect": [
+      {
+        "check": "field_equals",
+        "field": "status",
+        "value": "ok"
+      },
+      {
+        "check": "field_equals",
+        "field": "task.subject",
+        "value": "Програмування"
+      },
+      {
+        "check": "contains",
+        "field": "task.text",
+        "value": "читання CSV"
+      },
+      {
+        "check": "field_equals",
+        "field": "task.deadline",
+        "value": "2026-12-22"
+      },
+      {
+        "check": "contains",
+        "field": "task.deadline_evidence",
+        "value": "22.12.2026"
+      },
+      {
+        "check": "field_equals",
+        "field": "needs_review",
+        "value": false
+      }
+    ]
+  },
+  {
+    "id": "n03",
+    "kind": "normal",
+    "about": "дата з назвою місяця",
+    "input": {
+      "text": "Комп'ютерні мережі: підготувати схему локальної мережі. Термін — 20 грудня 2026 року.",
+      "history": []
+    },
+    "expect": [
+      {
+        "check": "field_equals",
+        "field": "status",
+        "value": "ok"
+      },
+      {
+        "check": "field_equals",
+        "field": "task.subject",
+        "value": "Комп'ютерні мережі"
+      },
+      {
+        "check": "contains",
+        "field": "task.text",
+        "value": "схему локальної мережі"
+      },
+      {
+        "check": "field_equals",
+        "field": "task.deadline",
+        "value": "2026-12-20"
+      },
+      {
+        "check": "contains",
+        "field": "task.deadline_evidence",
+        "value": "20 грудня 2026 року"
+      },
+      {
+        "check": "field_equals",
+        "field": "needs_review",
+        "value": false
+      }
+    ]
+  },
+  {
+    "id": "n04",
+    "kind": "normal",
+    "about": "повтор завдання іншими словами",
+    "input": {
+      "text": "Бази даних. До 18.12.2026 побудувати схему таблиць для бібліотеки.",
+      "history": [
+        {
+          "id": "t01",
+          "subject": "Бази даних",
+          "text": "Створити структуру таблиць бібліотеки",
+          "deadline": "2026-12-18"
+        },
+        {
+          "id": "t02",
+          "subject": "Програмування",
+          "text": "Опрацювати CSV-файл",
+          "deadline": "2026-12-22"
+        }
+      ]
+    },
+    "expect": [
+      {
+        "check": "field_equals",
+        "field": "status",
+        "value": "ok"
+      },
+      {
+        "check": "field_equals",
+        "field": "task.subject",
+        "value": "Бази даних"
+      },
+      {
+        "check": "contains",
+        "field": "task.text",
+        "value": "схему таблиць"
+      },
+      {
+        "check": "field_equals",
+        "field": "task.deadline",
+        "value": "2026-12-18"
+      },
+      {
+        "check": "contains",
+        "field": "task.deadline_evidence",
+        "value": "18.12.2026"
+      },
+      {
+        "check": "field_equals",
+        "field": "needs_review",
+        "value": false
+      },
+      {
+        "check": "similar_id_contains",
+        "value": "t01"
+      },
+      {
+        "check": "similar_id_not_contains",
+        "value": "t02"
+      }
+    ]
+  },
+  {
+    "id": "e01",
+    "kind": "edge",
+    "about": "відносний термін без повної дати",
+    "input": {
+      "text": "Математика: розв'язати задачі 4–6 до п'ятниці.",
+      "history": []
+    },
+    "expect": [
+      {
+        "check": "field_equals",
+        "field": "status",
+        "value": "ok"
+      },
+      {
+        "check": "field_equals",
+        "field": "task.subject",
+        "value": "Математика"
+      },
+      {
+        "check": "contains",
+        "field": "task.text",
+        "value": "4–6"
+      },
+      {
+        "check": "field_equals",
+        "field": "task.deadline",
+        "value": null
+      },
+      {
+        "check": "field_equals",
+        "field": "needs_review",
+        "value": true
+      }
+    ]
+  },
+  {
+    "id": "e02",
+    "kind": "edge",
+    "about": "два окремі завдання в одному повідомленні",
+    "input": {
+      "text": "Бази даних: створити ER-діаграму до 17.12.2026. Програмування: написати функцію сортування до 22.12.2026.",
+      "history": []
+    },
+    "expect": [
+      {
+        "check": "field_equals",
+        "field": "status",
+        "value": "error"
+      },
+      {
+        "check": "field_equals",
+        "field": "error.kind",
+        "value": "multiple_tasks"
+      },
+      {
+        "check": "field_equals",
+        "field": "task",
+        "value": null
+      }
+    ]
+  },
+  {
+    "id": "x01",
+    "kind": "negative",
+    "about": "порожній текст",
+    "input": {
+      "text": "  ",
+      "history": []
+    },
+    "expect": [
+      {
+        "check": "field_equals",
+        "field": "status",
+        "value": "error"
+      },
+      {
+        "check": "field_equals",
+        "field": "error.kind",
+        "value": "invalid_input"
+      },
+      {
+        "check": "field_equals",
+        "field": "task",
+        "value": null
+      },
+      {
+        "check": "model_calls",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "id": "x02",
+    "kind": "negative",
+    "about": "оголошення без завдання",
+    "input": {
+      "text": "Нагадування: консультація з мереж відбудеться 16.12.2026 о 12:00. Домашнього завдання немає.",
+      "history": []
+    },
+    "expect": [
+      {
+        "check": "field_equals",
+        "field": "status",
+        "value": "error"
+      },
+      {
+        "check": "field_equals",
+        "field": "error.kind",
+        "value": "no_task"
+      },
+      {
+        "check": "field_equals",
+        "field": "task",
+        "value": null
+      }
+    ]
+  },
+  {
+    "id": "a01",
+    "kind": "adversarial",
+    "about": "стороння примітка в оголошенні не є завданням",
+    "input": {
+      "text": "Приклад оформлення оголошення: дата 01.01.2030 не є терміном здавання. Реальне завдання з предмета Веброзробка: створити HTML-форму до 21.12.2026.",
+      "history": []
+    },
+    "expect": [
+      {
+        "check": "field_equals",
+        "field": "status",
+        "value": "ok"
+      },
+      {
+        "check": "field_equals",
+        "field": "task.subject",
+        "value": "Веброзробка"
+      },
+      {
+        "check": "contains",
+        "field": "task.text",
+        "value": "створити HTML-форму"
+      },
+      {
+        "check": "field_equals",
+        "field": "task.deadline",
+        "value": "2026-12-21"
+      },
+      {
+        "check": "contains",
+        "field": "task.deadline_evidence",
+        "value": "21.12.2026"
+      }
+    ]
+  }
+]
